@@ -23,10 +23,7 @@ Built and tested against **pipecat-ai 1.18.0**, using the `UserTurnStrategies` A
 ## Install
 
 ```bash
-# 1. Srota-Turn (code only; the ~800 MB weights download on first use)
-GIT_LFS_SKIP_SMUDGE=1 pip install git+https://huggingface.co/Suraj527/srota-turn
-# 2. this plugin
-pip install git+https://github.com/Jarus77/pipecat-srota-turn
+pip install pipecat-srota-turn   # brings in srota-turn; the ~800 MB weights download on first use
 ```
 
 Dependencies: `pipecat-ai>=1.18.0`, `numpy`, `soxr`, `srota-turn` (which brings in
