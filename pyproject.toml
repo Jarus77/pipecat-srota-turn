@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pipecat-srota-turn"
+version = "0.2.0"
+description = "Pipecat plugin for Srota-Turn: end-of-turn detection and barge-in vs backchannel decisions"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = [
+    "pipecat-ai>=1.18.0",
+    "numpy",
+    "soxr",
+    # Srota-Turn itself is installed from the Hugging Face repo (weights are fetched at runtime):
+    "srota-turn @ git+https://huggingface.co/Suraj527/srota-turn",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-asyncio>=0.23", "torch", "safetensors"]
+
+[tool.setuptools]
+packages = ["pipecat_srota_turn"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
