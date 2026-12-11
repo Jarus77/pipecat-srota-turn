@@ -134,10 +134,11 @@ pushed as a Pipecat `TurnMetricsData` (`probability` = P(eot)).
 
 ## Latency
 
-- **CPU, streaming (default).** On an Apple M1, one stream step takes about 80 ms whether it
-  covers 80 or 160 ms of audio, so the background commits keep up in real time and a
-  decision adds roughly one step on top of the 0.2 s VAD stop. Measure on your own
-  hardware: slower x86 cores can be about 1.5x slower.
+- **CPU, streaming (default).** On an Apple M1 (4 threads), one stream step takes about
+  65–70 ms whether it covers 80 or 160 ms of audio; with `quantize="int8"`, about 30–40 ms.
+  The background commits (every 160 ms) keep up in real time, and a decision adds roughly
+  one step on top of the 0.2 s VAD stop. Measure on your own hardware: slower x86 cores
+  can be about 1.5x slower.
 - **CPU, window mode.** About 0.5–1.4 s per decision (re-runs ~20 s of audio, fp32).
 - **GPU.** Much faster (bf16).
 - **Memory.** The model needs about 1 GB of RAM in fp32.
