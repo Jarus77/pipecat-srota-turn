@@ -285,3 +285,10 @@ async def test_tiny_model_long_call_equals_predict_on_the_whole_call(tiny_model_
     want = SrotaTurn.from_pretrained(tiny_model_dir, device="cpu").predict(user, None)
     assert metrics.probability == pytest.approx(float(want.eot[0, -1]), abs=1e-5)
     await a.cleanup()
+
+
+def test_quantize_param_reaches_the_model(tiny_model_dir):
+    a = SrotaTurnAnalyzer(params=SrotaTurnParams(model=str(tiny_model_dir), device="cpu", quantize="int8"))
+    assert a._predictor.quantize == "int8"
+    with pytest.raises(ValueError):
+        SrotaTurnParams(quantize="int4")

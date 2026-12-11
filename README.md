@@ -73,6 +73,7 @@ default VAD/transcription start strategies are then used. A full runnable bot is
 | `model` | `"Suraj527/srota-turn"` | HF repo id or local dir with `config.json` + `model.safetensors` |
 | `device` | `None` | torch device; `None` uses CUDA when available, otherwise CPU |
 | `amp` | `True` | bf16 autocast on CUDA (as in evaluation) |
+| `quantize` | `None` | `"int8"`: int8 weights on CPU, about 2x faster per step, slightly different scores |
 | `eot_threshold` | `0.31` | COMPLETE when P(eot) >= this |
 | `int_threshold` | `0.22` | default barge-in threshold for the interruption strategy |
 | `window_s` | `20.0` | `predict`'s window length (rounded to the 1.04 s chunk grid, i.e. 19.76 s); used by the stream and by window mode |

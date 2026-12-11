@@ -82,7 +82,8 @@ def load_srota_turn(params: SrotaTurnParams) -> TurnPredictor:
             "GIT_LFS_SKIP_SMUDGE=1 pip install git+https://huggingface.co/Suraj527/srota-turn"
         ) from e
     logger.debug(f"Loading Srota-Turn from {params.model} (device={params.device or 'auto'})...")
-    model = SrotaTurn.from_pretrained(params.model, device=params.device, amp=params.amp)
+    extra = {"quantize": params.quantize} if params.quantize else {}
+    model = SrotaTurn.from_pretrained(params.model, device=params.device, amp=params.amp, **extra)
     logger.debug("Loaded Srota-Turn")
     return model
 

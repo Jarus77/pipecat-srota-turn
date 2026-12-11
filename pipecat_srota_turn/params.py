@@ -20,6 +20,8 @@ class SrotaTurnParams(BaseTurnParams):
             ``model.safetensors``. Ignored when a ``predictor`` is passed to the analyzer.
         device: Torch device ("cpu", "cuda", "mps"...). ``None`` picks CUDA when available.
         amp: bf16 autocast on CUDA (as in evaluation). Ignored on other devices.
+        quantize: ``None`` (float32) or ``"int8"``: int8 weights on CPU, about twice as fast per
+            step, with slightly different scores (see the model card).
         eot_threshold: The user's turn is COMPLETE when P(end of turn) >= this value.
         int_threshold: Default threshold on P(interruption) used by
             :class:`~pipecat_srota_turn.SrotaTurnInterruptionStrategy`.
@@ -45,6 +47,7 @@ class SrotaTurnParams(BaseTurnParams):
 
     model: str = DEFAULT_MODEL
     device: str | None = None
+    quantize: str | None = None
     amp: bool = True
     eot_threshold: float = Field(default=DEFAULT_EOT_THRESHOLD, ge=0.0, le=1.0)
     int_threshold: float = Field(default=DEFAULT_INT_THRESHOLD, ge=0.0, le=1.0)
@@ -59,6 +62,8 @@ class SrotaTurnParams(BaseTurnParams):
 
     @model_validator(mode="after")
     def _check_windows(self) -> "SrotaTurnParams":
+        if self.quantize not in (None, "int8"):
+            raise ValueError("quantize must be None or 'int8'")
         if self.window_s <= self.context_s:
             raise ValueError("window_s must be longer than context_s")
         if self.history_secs < self.window_s:
